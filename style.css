@@ -1,0 +1,119 @@
+/* Basic page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: #24304a;
+    background: linear-gradient(135deg, #7dd3fc, #c4b5fd, #fbcfe8);
+}
+
+.game-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 24px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 24px;
+    box-shadow: 0 16px 40px rgba(42, 48, 80, 0.18);
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.3rem;
+}
+
+.subtitle {
+    margin: 8px 0 22px;
+    color: #68738b;
+}
+
+.status {
+    min-height: 28px;
+    margin: 0 0 18px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Three equal columns create the 3 × 3 board. */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 14px;
+    background: #eef2ff;
+    color: #24304a;
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cell:hover:enabled {
+    background: #dbeafe;
+    transform: translateY(-2px);
+}
+
+.cell:focus-visible,
+.restart-button:focus-visible {
+    outline: 3px solid #4f46e5;
+    outline-offset: 3px;
+}
+
+.cell.x {
+    color: #2563eb;
+}
+
+.cell.o {
+    color: #db2777;
+}
+
+.cell.winner {
+    background: #bbf7d0;
+    animation: winner-pop 0.35s ease;
+}
+
+.restart-button {
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #4f46e5;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.restart-button:hover {
+    background: #3730a3;
+    transform: translateY(-2px);
+}
+
+@keyframes winner-pop {
+    50% { transform: scale(1.06); }
+}
+
+/* Slightly tighter spacing on very small screens. */
+@media (max-width: 360px) {
+    .game-container {
+        padding: 24px 16px;
+    }
+
+    .board {
+        gap: 7px;
+    }
+}
